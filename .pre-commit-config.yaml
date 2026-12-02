@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Ruff static code analysis
+        entry: python -m ruff check backend
+        language: system
+        pass_filenames: false
+        always_run: true
