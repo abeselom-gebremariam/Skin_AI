@@ -5,3 +5,18 @@ backend/models/
 .vscode/
 node_modules/
 
+# Python development environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Development tools
+.pytest_cache/
+.ruff_cache/
+
+# Application logs
+*.log
+
+# Frontend dependencies
+node_modules/
