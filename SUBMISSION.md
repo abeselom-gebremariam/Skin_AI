@@ -73,3 +73,35 @@ The hook was tested in three scenarios:
 
 - [Pre-commit configuration](https://github.com/abeselom-gebremariam/Skin_AI/blob/228ff77/.pre-commit-config.yaml)
 - [Implementation commit](https://github.com/abeselom-gebremariam/Skin_AI/commit/228ff77)
+## 3. Relevant Logging
+
+The Python logging module is integrated into the backend
+to record relevant application events at five severity levels.
+
+| Level | Application event |
+|---|---|
+| DEBUG | Decoded image dimensions |
+| INFO | TensorFlow model loading and successful initialization |
+| WARNING | Missing or empty image upload |
+| ERROR | Prediction processing failure with traceback |
+| CRITICAL | TensorFlow model loading failure |
+
+The logging level is configurable through the LOG_LEVEL
+environment variable.
+
+### Execution
+
+```bash
+cd backend
+LOG_LEVEL=DEBUG python app.py
+```
+
+### Verification
+
+Static analysis passed successfully.
+The backend was started and the health endpoint confirmed
+successful model loading.
+
+### Proof
+
+- [Logging implementation](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
