@@ -105,3 +105,44 @@ successful model loading.
 ### Proof
 
 - [Logging implementation](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
+
+## 4. Relevant Unit Testing
+
+Pytest is used to verify the skin validation decision
+logic extracted from the backend into an independent
+and reusable function.
+
+The tests cover:
+
+- Skin pattern acceptance.
+- Animal pattern rejection.
+- Object pattern detection.
+- Absence of skin tones.
+- Limited skin detection.
+- Unclear image patterns.
+- Skin confidence boundary conditions.
+- Edge density boundary conditions.
+
+### Execution
+
+```bash
+python -m pytest -v
+```
+
+### Results
+
+All eight unit tests passed successfully.
+
+```text
+8 passed in 1.35s
+```
+
+The tests verify application decision rules independently
+of the TensorFlow model. They do not measure medical
+diagnostic accuracy.
+
+### Proof
+
+- [Unit tests](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/tests/test_skin_validation.py)
+- [Tested function](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/skin_validation.py)
+- [Backend integration](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
