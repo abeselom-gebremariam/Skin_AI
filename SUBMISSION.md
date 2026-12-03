@@ -146,3 +146,19 @@ diagnostic accuracy.
 - [Unit tests](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/tests/test_skin_validation.py)
 - [Tested function](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/skin_validation.py)
 - [Backend integration](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
+
+## 6. License
+
+The original source code of Skin AI is licensed under
+the MIT License.
+
+This license was selected because it permits users to
+use, modify, and distribute the software, provided that
+the original copyright and license notices are retained.
+
+Third-party dependencies, datasets, and model assets
+remain subject to their respective licenses.
+
+### Proof
+
+- [MIT License](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/LICENSE)
