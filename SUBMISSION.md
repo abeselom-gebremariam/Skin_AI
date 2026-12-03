@@ -209,3 +209,20 @@ documentation changes.
 - [Documented backend](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
 - [Documented validation module](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/skin_validation.py)
 - [Generated reference documentation](https://github.com/abeselom-gebremariam/Skin_AI/tree/main/docs/reference)
+
+## 9. Project Tutorial
+
+A dedicated tutorial provides step-by-step instructions
+for using the Skin AI image validation module.
+
+The tutorial covers environment setup, accepted and
+rejected image patterns, boundary conditions, unit
+testing, static code analysis, and reference
+documentation generation.
+
+The examples can be executed independently of the
+trained TensorFlow model.
+
+### Proof
+
+- [Project tutorial](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/docs/tutorials/tutorial.md)

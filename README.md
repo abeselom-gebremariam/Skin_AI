@@ -223,6 +223,14 @@ LOG_LEVEL=DEBUG python app.py
 
 The default logging level is INFO.
 
+## Tutorial
+
+A step-by-step tutorial demonstrates how to use the
+skin validation module, interpret validation results,
+and execute automated tests.
+
+See the [Skin AI Tutorial](docs/tutorials/tutorial.md).
+
 ## Limitations
 
 - Image validation relies on heuristic decision rules.
