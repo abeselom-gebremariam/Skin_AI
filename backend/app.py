@@ -1,5 +1,6 @@
 import io
 import logging
+import os
 
 import cv2
 import numpy as np
@@ -9,7 +10,10 @@ from flask_cors import CORS
 from PIL import Image
 
 # Set up logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(
+    level=os.getenv("LOG_LEVEL", "INFO").upper(),
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
 logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
@@ -18,10 +22,16 @@ CORS(app)
 # Load model with error handling
 try:
     logger.info("Loading TensorFlow model...")
-    model = tf.keras.models.load_model("./models/skin_lesion_model_final.keras")
+    model = tf.keras.models.load_model(
+        "./models/skin_lesion_model_final.keras",
+        compile=False,
+    )
     logger.info("Model loaded successfully!")
-except Exception as e:
-    logger.error(f"Error loading model: {e}")
+except Exception:
+    logger.critical(
+        "Failed to load TensorFlow model. Classification is unavailable.",
+        exc_info=True,
+    )
     model = None
 
 class_names = ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
@@ -48,15 +58,18 @@ def predict():
         return jsonify({"error": "Model not loaded"}), 500
 
     if "file" not in request.files:
+        logger.warning("Prediction rejected: no file uploaded")
         return jsonify({"error": "No file uploaded"}), 400
 
     file = request.files["file"]
     if file.filename == "":
+        logger.warning("Prediction rejected: no file selected")
         return jsonify({"error": "No file selected"}), 400
 
     try:
         # Preprocess image
         image = Image.open(io.BytesIO(file.read())).convert("RGB")
+        logger.debug("Decoded image dimensions: %s", image.size)
 
         # Enhanced human skin validation
         skin_check = validate_human_skin(image)
@@ -88,7 +101,7 @@ def predict():
         )
 
     except Exception as e:
-        logger.error(f"Prediction error: {e}")
+        logger.exception("Prediction processing failed")
         return jsonify({"error": str(e)}), 500
 
 
