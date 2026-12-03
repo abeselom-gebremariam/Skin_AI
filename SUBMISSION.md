@@ -226,3 +226,23 @@ trained TensorFlow model.
 ### Proof
 
 - [Project tutorial](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/docs/tutorials/tutorial.md)
+
+## 10. Manual GitHub Release
+
+A versioned release was manually created and published
+using the GitHub Releases interface.
+
+The release summarizes the software engineering
+improvements, including static analysis, automated
+Git hooks, logging, unit testing, licensing,
+documentation, and the project tutorial.
+
+### Release Information
+
+- Version: v1.1.0
+- Target branch: main
+- Release method: Manual publication through GitHub
+
+### Proof
+
+- [Skin AI v1.1.0 Release](https://github.com/abeselom-gebremariam/Skin_AI/releases/tag/v1.1.0)
