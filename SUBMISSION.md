@@ -183,3 +183,29 @@ It includes:
 ### Proof
 
 - [README.md](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/README.md)
+
+## 8. Code Documentation and Reference Documentation
+
+Python docstrings document the responsibilities,
+parameters, and return values of backend functions.
+
+Reference documentation for the skin validation module
+was generated automatically using pdoc 15.0.4.
+
+### Generation Command
+
+```bash
+pdoc --docformat google backend/skin_validation.py -o docs/reference
+```
+
+### Verification
+
+The HTML reference documentation was successfully
+generated. All eight unit tests passed after the
+documentation changes.
+
+### Proof
+
+- [Documented backend](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
+- [Documented validation module](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/skin_validation.py)
+- [Generated reference documentation](https://github.com/abeselom-gebremariam/Skin_AI/tree/main/docs/reference)

@@ -1,3 +1,5 @@
+"""Flask REST API for Skin AI image validation and lesion classification."""
+
 import io
 import logging
 import os
@@ -44,11 +46,17 @@ class_names = ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
 
 @app.route("/")
 def home():
+    """Return a message confirming that the backend is running."""
     return jsonify({"message": "Skin AI Backend is running!"})
 
 
 @app.route("/health", methods=["GET"])
 def health_check():
+    """Report whether the trained classification model is available.
+
+    Returns:
+        A JSON response containing the model status and availability message.
+    """
     return jsonify(
         {
             "status": "healthy" if model else "error",
@@ -59,6 +67,19 @@ def health_check():
 
 @app.route("/predict", methods=["POST"])
 def predict():
+    """Process an uploaded image and return classification results.
+
+    Validates the uploaded image, resizes it to 224 by 224 pixels,
+    and normalizes its pixel values before model inference.
+
+    Returns:
+        A JSON response containing the predicted class, confidence score,
+        and all prediction scores, or an error response.
+
+    Note:
+        Predictions are intended for educational purposes and do not
+        constitute a medical diagnosis.
+    """
     if model is None:
         return jsonify({"error": "Model not loaded"}), 500
 
@@ -111,8 +132,23 @@ def predict():
 
 
 def validate_human_skin(image):
-    """
-    Enhanced validation to detect human skin vs other content
+    """Evaluate an image using color, texture, and edge-based heuristics.
+
+    Calculates skin-like color ratios in RGB and HSV color spaces,
+    texture variance using the Laplacian operator, and edge density
+    using Canny edge detection.
+
+    Args:
+        image: A PIL image converted to RGB format.
+
+    Returns:
+        dict: A dictionary containing the validation decision,
+            skin confidence score, detected content, suggested action,
+            edge density, and texture variance.
+
+    Note:
+        This heuristic validation does not reliably establish whether
+        an image contains human skin and is not clinically validated.
     """
     img_array = np.array(image)
     height, width = img_array.shape[:2]

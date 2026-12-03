@@ -230,6 +230,22 @@ The default logging level is INFO.
   and the quality of the uploaded image.
 - Unit tests verify software logic, not clinical accuracy.
 
+## Reference Documentation
+
+Reference documentation is automatically generated from
+Python docstrings using pdoc.
+
+To generate the documentation, activate the development
+environment and run:
+
+```bash
+pdoc --docformat google backend/skin_validation.py -o docs/reference
+```
+
+Open [index.html](docs/reference/index.html) locally to
+browse the generated reference documentation.
+
+
 ## Medical Disclaimer
 
 Skin AI is intended for educational and research
