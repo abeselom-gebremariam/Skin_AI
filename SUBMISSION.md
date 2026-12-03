@@ -162,3 +162,24 @@ remain subject to their respective licenses.
 ### Proof
 
 - [MIT License](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/LICENSE)
+
+## 7. Canonical README
+
+The README provides an overview of the project and
+instructions for installing, configuring, running,
+and maintaining the application.
+
+It includes:
+
+- Project description and features.
+- Technology stack and project structure.
+- Prerequisites and dependency installation.
+- Backend and frontend execution instructions.
+- API endpoints and usage examples.
+- Static code analysis and pre-commit setup.
+- Unit testing and logging instructions.
+- Project limitations and licensing information.
+
+### Proof
+
+- [README.md](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/README.md)

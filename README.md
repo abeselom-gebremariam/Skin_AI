@@ -1,105 +1,257 @@
-# Skin AI - AI-Powered Skin Lesion Detection
+# Skin AI — AI-Powered Skin Lesion Classification
 
-![Skin AI](https://img.shields.io/badge/Accuracy-96.2%25-brightgreen)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.13-orange)
-![Vue.js](https://img.shields.io/badge/Vue.js-3.0-green)
-![Python](https://img.shields.io/badge/Python-3.8-blue)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.19-orange)
+![Vue.js](https://img.shields.io/badge/Vue.js-3-green)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-A production-ready web application for automated skin lesion classification using deep learning. Achieves **96.2% accuracy** with ensemble neural networks and provides instant medical guidance.
-
-## Live Demo
-
-- **Frontend**: [https://skin-lesion-detection.netlify.app](https://skin-lesion-detection.netlify.app)
-- **Backend API**: Flask server with TensorFlow model
-
-## Model Performance
-
-| Metric | Score |
-|--------|-------|
-| **Overall Accuracy** | 96.2% |
-| **Precision** | 95.8% |
-| **Recall** | 94.7% |
-| **AUC Score** | 0.982 |
-
-**Ensemble Performance:**
-- EfficientNet: 94.1%
-- DenseNet: 93.8%
-- **Ensemble**: 96.2%
-
-## Architecture
-
-### Dual-Stage Pipeline
-1. **Stage 1: Lesion Segmentation**
-   - U-Net with VGG16 encoder
-   - Precise lesion boundary detection
-   - Semantic segmentation for isolation
-
-2. **Stage 2: Ensemble Classification**
-   - EfficientNet-B0 + DenseNet-121
-   - Transfer learning with fine-tuning
-   - Weighted ensemble predictions
-
-### Tech Stack
-**Frontend:**
-- Vue.js 3 with Composition API
-- Tailwind CSS for responsive design
-- Mobile-optimized components
-
-**Backend:**
-- Flask REST API
-- TensorFlow 2.13 & Keras
-- OpenCV for image processing
-
-**Dataset:**
-- ISIC 2018 Dataset
-- 7-class classification
-- Advanced data augmentation
+Skin AI is an educational web application that uses deep
+learning to classify skin lesion images. It combines a
+Flask REST API, a TensorFlow classification model, and
+a Vue.js frontend.
 
 ## Features
 
-- **Real-time Analysis**: Get results in seconds
-- **Medical Guidance**: Color-coded risk assessment
-- **Confidence Scoring**: Probabilistic predictions
-- **Human Skin Validation**: Blocks non-skin images
-- **Mobile Responsive**: Works on all devices
-- **Completely Free**: No subscription required
+- Image upload and preprocessing.
+- Heuristic skin image validation.
+- Classification into seven skin lesion categories.
+- Prediction confidence scores.
+- Responsive user interface.
+- Configurable application logging.
+- Automated unit testing and static code analysis.
 
-## Classified Conditions
+## Technology Stack
 
-| Class | Full Name | Risk Level |
-|-------|-----------|------------|
-| MEL | Melanoma | 🚨 High Risk |
-| BCC | Basal Cell Carcinoma | ⚠️ Medium Risk |
-| AKIEC | Actinic Keratosis | ⚠️ Medium Risk |
-| BKL | Benign Keratosis | 📝 Low Risk |
-| NV | Melanocytic Nevi | ✅ Normal |
-| DF | Dermatofibroma | 📝 Low Risk |
-| VASC | Vascular Lesion | 📝 Low Risk |
+| Component | Technology |
+|---|---|
+| Frontend | Vue.js, Tailwind CSS, Vite |
+| Backend | Python 3.11, Flask |
+| Machine Learning | TensorFlow 2.19, Keras 3.10 |
+| Image Processing | OpenCV, Pillow, NumPy |
+| Static Analysis | Ruff |
+| Unit Testing | Pytest |
+| Git Hooks | pre-commit |
+| Documentation | pdoc |
 
-## UI/UX Features
+## Project Structure
 
-- **Responsive Design:** Optimized for mobile, tablet, and desktop
-- **Medical Professionalism:** Clean, trustworthy interface
-- **Real-time Feedback:** Loading states and progress indicators
-- **Accessibility:** Clear typography and color contrast
-- **Interactive Elements:** Drag & drop, hover effects
+```text
+Skin_AI/
+├── backend/
+│   ├── models/
+│   ├── app.py
+│   ├── skin_validation.py
+│   └── requirements.txt
+├── frontend/
+├── tests/
+│   └── test_skin_validation.py
+├── .pre-commit-config.yaml
+├── .gitignore
+├── pyproject.toml
+├── requirements-dev.txt
+├── LICENSE
+├── README.md
+└── SUBMISSION.md
+```
 
-## Technical Highlights
+## Prerequisites
 
-- **Class Imbalance Handling:** SMOTE + Class Weights
-- **Data Augmentation:** Rotation, flipping, brightness, zoom
-- **Model Ensemble:** Complementary feature extraction
-- **Transfer Learning:** Pre-trained on ImageNet
-- **Confidence Calibration:** Temperature scaling
+- Python 3.11 for backend execution.
+- Python 3.13 for the development environment.
+- Node.js 22.12 or later and npm for the frontend.
+- Git.
+- The trained Keras classification model.
 
-## ⚠️ Medical Disclaimer
+The commands below are intended for Windows using Git Bash.
 
-**Important:** This AI tool is for educational and preliminary screening purposes only. It is not a substitute for professional medical diagnosis. Always consult healthcare professionals for accurate diagnosis and treatment recommendations.
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/abeselom-gebremariam/Skin_AI.git
+cd Skin_AI
+```
+
+### Backend Setup
+
+Create and activate a Python 3.11 virtual environment:
+
+```bash
+py -3.11 -m venv venv
+source venv/Scripts/activate
+```
+
+Install the backend dependencies:
+
+```bash
+python -m pip install -r backend/requirements.txt
+python -m pip check
+```
+
+Ensure that the trained model is available at:
+
+```text
+backend/models/skin_lesion_model_final.keras
+```
+
+Model files are excluded by default from Git tracking.
+The trained model must be obtained separately if it
+is not available in the cloned repository.
+
+Start the backend:
+
+```bash
+cd backend
+python app.py
+```
+
+The API is available at:
+
+http://localhost:5000
+
+Check the model availability at:
+
+http://localhost:5000/health
+
+### Frontend Setup
+
+Open a separate terminal from the project root:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the local URL displayed by Vite.
+
+Ensure that the frontend API configuration points to
+the running backend when testing local predictions.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Backend status |
+| GET | `/health` | Model availability |
+| POST | `/predict` | Image classification |
+
+Example prediction request:
+
+```bash
+curl -X POST -F "file=@image.jpg" http://localhost:5000/predict
+```
+
+The prediction endpoint accepts an image through a
+multipart form field named `file`.
+
+## Development Setup
+
+From the project root, create a separate environment
+for the software development tools:
+
+```bash
+py -3.13 -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements-dev.txt
+```
+
+### Static Code Analysis
+
+Ruff checks Python style violations, unused imports,
+undefined names, and import ordering.
+
+```bash
+python -m ruff check backend tests
+```
+
+Automatically fix supported issues:
+
+```bash
+python -m ruff check backend tests --fix
+```
+
+### Pre-commit Hooks
+
+Install the automatic Git hook:
+
+```bash
+pre-commit install
+```
+
+Run the checks manually:
+
+```bash
+pre-commit run --all-files
+```
+
+Keep the development virtual environment activated
+when committing changes.
+
+### Unit Testing
+
+Execute the automated tests:
+
+```bash
+python -m pytest -v
+```
+
+The test suite contains eight unit tests covering
+skin validation decisions and boundary conditions.
+
+These tests run independently of the TensorFlow model.
+
+### Logging
+
+The backend supports five logging levels:
+
+| Level | Purpose |
+|---|---|
+| DEBUG | Image preprocessing details |
+| INFO | Model initialization |
+| WARNING | Invalid upload requests |
+| ERROR | Prediction processing failures |
+| CRITICAL | Model loading failures |
+
+With the backend environment activated, run:
+
+```bash
+cd backend
+LOG_LEVEL=DEBUG python app.py
+```
+
+The default logging level is INFO.
+
+## Limitations
+
+- Image validation relies on heuristic decision rules.
+- Prediction quality depends on the trained model
+  and the quality of the uploaded image.
+- Unit tests verify software logic, not clinical accuracy.
+
+## Medical Disclaimer
+
+Skin AI is intended for educational and research
+purposes only. It is not a clinically validated medical
+diagnostic tool and must not replace professional
+medical advice, diagnosis, or treatment.
 
 ## License
-MIT License - feel free to use this project for educational and research purposes.
 
-## 👨‍💻 Developer
-**Abeselom Tesfay Gebremariam**  
-Machine Learning Engineer & Full-Stack Developer  
-[LinkedIn](https://www.linkedin.com/in/abeselom-tesfay/)
+The original source code is distributed under the
+[MIT License](LICENSE).
+
+Third-party dependencies, datasets, and model assets
+remain subject to their respective licenses.
+
+## Author
+
+Abeselom Tesfay Gebremariam
+
+[GitHub](https://github.com/abeselom-gebremariam)
+
+## Academic Coursework
+
+The software engineering improvements and supporting
+evidence are documented in [SUBMISSION.md](SUBMISSION.md).
