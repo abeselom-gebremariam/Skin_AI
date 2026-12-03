@@ -9,6 +9,11 @@ from flask import Flask, jsonify, request
 from flask_cors import CORS
 from PIL import Image
 
+if __package__:
+    from .skin_validation import classify_skin_pattern
+else:
+    from skin_validation import classify_skin_pattern
+
 # Set up logging
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO").upper(),
@@ -140,37 +145,37 @@ def validate_human_skin(image):
     skin_confidence = (skin_ratio_rgb + skin_ratio_hsv) / 2
 
     # Decision logic
+    category = classify_skin_pattern(
+        skin_confidence,
+        edge_density,
+        laplacian_var,
+    )
+
     is_human_skin = False
     detected_content = "unknown"
     suggestion = "Please upload a clear image of human skin"
 
-    # High confidence skin detection
-    if skin_confidence > 0.25 and edge_density < 0.1:
+    if category == "skin":
         is_human_skin = True
         detected_content = "Human skin detected"
         suggestion = "Proceeding with analysis..."
 
-    # Animal detection (fur, feathers, etc.)
-    elif edge_density > 0.15 and skin_confidence < 0.1:
+    elif category == "animal_pattern":
         detected_content = "Animal detected (fur/feathers pattern)"
         suggestion = "This app is for human skin analysis only"
 
-    # Object detection (text, objects, etc.)
-    elif laplacian_var > 1000 or edge_density > 0.2:
+    elif category == "object_pattern":
         detected_content = "Object or text detected"
         suggestion = "Please upload human skin images only"
 
-    # Low skin confidence
-    elif skin_confidence < 0.1:
+    elif category == "no_skin_tones":
         detected_content = "No significant skin tones detected"
         suggestion = "Ensure the image contains visible human skin"
 
-    # Possible skin but needs verification
-    elif skin_confidence < 0.2:
+    elif category == "limited_skin":
         detected_content = "Limited skin area detected"
         suggestion = "Please upload a clearer image with more visible skin"
 
-    # Suspicious patterns (might be fabric, etc.)
     else:
         detected_content = "Unclear content - may not be human skin"
         suggestion = "Upload a clear image of skin lesion on human skin"
