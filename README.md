@@ -186,8 +186,10 @@ Run the checks manually:
 pre-commit run --all-files
 ```
 
-Keep the development virtual environment activated
-when committing changes.
+The official Ruff pre-commit hook automatically installs
+Ruff in an isolated environment. The development virtual
+environment does not need to be active during commits,
+provided the pre-commit installation remains available.
 
 ### Unit Testing
 
@@ -197,10 +199,20 @@ Execute the automated tests:
 python -m pytest -v
 ```
 
+Alternatively, run:
+
+```bash
+pytest -v
+```
+
+The Python import path is configured in `pyproject.toml`
+to support both execution methods.
+
 The test suite contains eight unit tests covering
 skin validation decisions and boundary conditions.
 
 These tests run independently of the TensorFlow model.
+
 
 ### Logging
 

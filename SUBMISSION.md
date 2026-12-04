@@ -37,6 +37,7 @@ All checks passed!
 - [Configuration file](https://github.com/abeselom-gebremariam/Skin_AI/blob/9948125/pyproject.toml)
 - [Development dependencies](https://github.com/abeselom-gebremariam/Skin_AI/blob/9948125/requirements-dev.txt)
 - [Implementation commit](https://github.com/abeselom-gebremariam/Skin_AI/commit/9948125)
+- [Final static analysis configuration](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/pyproject.toml)
 
 ## 2. Automatic Static Analysis with Pre-commit Hooks
 
@@ -53,7 +54,10 @@ python -m pip install -r requirements-dev.txt
 pre-commit install
 ```
 
-Keep the virtual environment activated when committing.
+The official Ruff pre-commit hook automatically installs
+Ruff in an isolated environment. No active project virtual
+environment is required, provided the pre-commit installation
+remains available.
 
 ### Manual Verification
 
@@ -63,7 +67,7 @@ pre-commit run --all-files
 
 ### Results
 
-The hook was tested in three scenarios:
+The original local hook was tested in three scenarios:
 
 - Incorrect code: the hook detected errors and failed.
 - Clean code: the hook passed successfully.
@@ -71,8 +75,10 @@ The hook was tested in three scenarios:
 
 ### Proof
 
-- [Pre-commit configuration](https://github.com/abeselom-gebremariam/Skin_AI/blob/228ff77/.pre-commit-config.yaml)
+- [Original pre-commit configuration](https://github.com/abeselom-gebremariam/Skin_AI/blob/228ff77/.pre-commit-config.yaml)
 - [Implementation commit](https://github.com/abeselom-gebremariam/Skin_AI/commit/228ff77)
+- [Final pre-commit configuration](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/.pre-commit-config.yaml)
+
 ## 3. Relevant Logging
 
 The Python logging module is integrated into the backend
@@ -105,6 +111,7 @@ successful model loading.
 ### Proof
 
 - [Logging implementation](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
+- [Logging implementation commit](https://github.com/abeselom-gebremariam/Skin_AI/commit/25f4bc2)
 
 ## 4. Relevant Unit Testing
 
@@ -128,6 +135,15 @@ The tests cover:
 ```bash
 python -m pytest -v
 ```
+
+Alternatively:
+
+```bash
+pytest -v
+```
+
+Both execution methods are supported through the
+Python import path configuration in `pyproject.toml`.
 
 ### Results
 
