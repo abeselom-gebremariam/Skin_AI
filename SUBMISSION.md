@@ -20,7 +20,7 @@ python -m pip install -r requirements-dev.txt
 ### Execution
 
 ```bash
-python -m ruff check backend
+python -m ruff check backend tests
 ```
 
 ### Results
@@ -146,6 +146,44 @@ diagnostic accuracy.
 - [Unit tests](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/tests/test_skin_validation.py)
 - [Tested function](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/skin_validation.py)
 - [Backend integration](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/app.py)
+
+## 5. Debugging Demonstration
+
+Visual Studio Code and the Python Debugger extension
+were used to demonstrate advanced debugging techniques
+on the Skin AI validation module.
+
+### Debugging Techniques
+
+- Conditional breakpoint using `skin_confidence > 0.25`.
+- Call stack inspection between the unit test and the
+  validation function.
+- Watch expression to evaluate the acceptance condition.
+- Runtime variable modification without changing the
+  source code.
+
+### Demonstration Results
+
+During debugging, the value of `skin_confidence` was
+changed from 0.65 to 0.05.
+
+This changed the validation result from `skin` to
+`no_skin_tones`, intentionally causing the selected
+unit test to fail.
+
+### Improvement Since Session 2
+
+Compared with Session 2, this demonstration uses
+conditional breakpoints, call stack inspection,
+watch expressions, and runtime variable modification
+to investigate program behavior more effectively.
+
+### Proof
+
+- [Debugging video](debugging.mp4)
+  (included in the submission ZIP).
+- [Debugged function](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/backend/skin_validation.py)
+- [Unit test](https://github.com/abeselom-gebremariam/Skin_AI/blob/main/tests/test_skin_validation.py)
 
 ## 6. License
 
